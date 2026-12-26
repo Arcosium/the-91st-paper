@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The 91st Paper | An AI classroom experiment</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="digits.js"></script>
+<script defer src="model.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M2 5H22V27H2Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 1H30V26H8Z" fill="#fff" stroke="currentColor" stroke-width="2"/><path d="M14 11H34V34H14Z" fill="#ed4121"/><path d="m18 22 4 4 8-9" fill="none" stroke="white" stroke-width="3"/></svg>The 91st Paper</div>
+  <nav aria-label="Experiment"><button id="about">How it works</button><button id="reset"><span aria-hidden="true">↺</span> Restart</button></nav>
+</header>
+<main>
+  <noscript>Enable JavaScript to classify the 1,797 test digits locally.</noscript>
+  <section class="spread">
+    <figure>
+      <div class="meta"><span id="paperId"></span><span>8 × 8 pixels</span></div>
+      <div class="scan"><canvas id="digit" width="320" height="320" role="img" aria-label="Handwritten digit from the UCI test set"></canvas></div>
+      <figcaption><span>Original input</span><button id="choose">Change paper <span aria-hidden="true">↗</span></button></figcaption>
+    </figure>
+    <div class="action">
+      <ol aria-label="Steps"><li>Student</li><li>Teacher</li><li>Results</li></ol>
+      <div id="scene"></div>
+    </div>
+  </section>
+  <section class="queue" aria-labelledby="queueTitle">
+    <div class="line"><h2 id="queueTitle">Review queue</h2><span id="rank"></span></div>
+    <div id="track" aria-hidden="true"><div id="fill"></div><div id="pin"></div></div>
+    <div class="line small"><span id="queueStart"></span><span>1,797 papers</span></div>
+  </section>
+  <section id="lab" aria-labelledby="labTitle">
+    <h2 id="labTitle">Which mistakes get a second look?</h2>
+    <p>Move the limit to compare three ways of choosing papers before appeals. Each row uses the same 94 model errors.</p>
+    <div class="budget"><label for="limit">Review limit</label><input type="range" id="limit" min="1" max="1797" value="90"><input type="number" id="count" required min="1" max="1797" value="90" aria-label="Exact review limit"></div>
+    <table><thead><tr><th scope="col">Selection rule</th><th scope="col">Errors in queue</th><th scope="col">Errors outside</th></tr></thead><tbody id="comparison"></tbody><tfoot id="outcome" aria-live="polite"></tfoot></table>
+    <p id="tradeoff" aria-live="polite" hidden></p>
+    <p class="small">The live queue uses the smallest gap between the top two scores. Random selection shows the expected count. A review can still miss an error.</p>
+  </section>
+</main>
+<footer><span>Arka &nbsp; / &nbsp; ForgeHacks December 2026</span><a href="https://doi.org/10.24432/C50P49">UCI Optical Digits · CC BY 4.0</a></footer>
+<dialog id="info" aria-labelledby="infoTitle">
+  <h2 id="infoTitle">How it works</h2>
+  <p>Play both sides of a classroom appeal. Each paper stands for one handwritten digit. No grades or student records are involved.</p>
+  <p>We trained a logistic regression on 3,823 digits from 30 writers. Your browser runs it on 1,797 digits from 13 other writers. Each square counts ink in a 4 × 4 block. Higher model scores indicate a stronger preference, not a guarantee.</p>
+  <p>The closest calls go first. The opening paper is the model’s most confident mistake. Its original rank is 578. The title refers to adding one review beyond the first 90.</p>
+  <p>After you decide, we compare your reading with the dataset label. The queue totals count model mistakes available to inspect, regardless of your decision.</p>
+  <p class="small">E. Alpaydin &amp; C. Kaynak (1998). <a href="https://doi.org/10.24432/C50P49">Optical Recognition of Handwritten Digits</a>, UCI. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Test rows converted to JavaScript and enlarged for display.</p>
+  <form method="dialog"><button class="primary">Back to the experiment</button></form>
+</dialog>
+<dialog id="picker" aria-labelledby="pickerTitle">
+  <h2 id="pickerTitle">Change paper</h2>
+  <p>Start a new round. A request can help, make no difference, or push another mistake out of the queue.</p>
+  <button class="sample" id="firstCase">Opening case · paper 1,766, limit 90</button>
+  <button class="sample" id="secondCase">Counterexample · paper 515, limit 89</button>
+  <form id="custom"><label for="number">Paper number (1 to 1,797)</label><input type="number" id="number" min="1" max="1797" required><button class="primary">Open with current limit</button></form>
+  <form method="dialog"><button>Cancel</button></form>
+</dialog>
+</body>
+</html>
